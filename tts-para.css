@@ -1,0 +1,109 @@
+/* tts-para.css — Style cho 3 nút Phát / Loop / Tải MP3 trong reader */
+
+/* Container chứa 3 nút */
+.st-tts-ctrl {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+.st-tts-ctrl:hover { opacity: 1; }
+
+/* Nút chung */
+.st-tts-btn {
+  background: #2b3a55;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: inherit;
+  transition: background 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.st-tts-btn:hover { background: #3d4f6e; }
+.st-tts-btn:active { background: #1f2a3d; transform: scale(0.96); }
+
+/* Nút Loop khi đang active (đang lặp) */
+.st-tts-btn.active {
+  background: #b00020;
+  box-shadow: 0 0 0 2px rgba(176, 0, 32, 0.3);
+}
+.st-tts-btn.active:hover { background: #c8102e; }
+
+/* Nút khi đang xử lý (⏳) */
+.st-tts-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+/* Đảm bảo nút không bị đè bởi CSS của reader.css / tts.css */
+#body .st-tts-ctrl,
+#art-title .st-tts-ctrl,
+#art-desc .st-tts-ctrl {
+  float: none;
+  clear: none;
+  position: static;
+}
+
+/* Thanh điều khiển đoạn cũ (⏮ ▶ ⏭ ⟳ Lặp …) — thừa, đã có nút ngay trên từng đoạn + panel */
+#para-bar { display: none !important; }
+
+/* Thanh ⏮ ▶ ⏭ + tốc độ (dưới cột bài viết) */
+#st-nav {
+  position: sticky; bottom: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px 10px; background: #eef1f6; border-top: 1px solid #c9d0dc;
+  font-size: 12px;
+}
+.st-nav-btn {
+  background: #fff; border: 1px solid #9aa6bb; border-radius: 4px;
+  padding: 3px 9px; cursor: pointer; font: inherit; line-height: 1.4;
+}
+.st-nav-btn:hover { background: #e3e9f5; }
+.st-nav-btn.on { background: #ffd400; border-color: #c9a800; font-weight: 600; }
+.st-nav-btn.active { background: #b00020; border-color: #b00020; color: #fff; }
+.st-nav-speeds { display: inline-flex; gap: 2px; margin: 0 4px; }
+.st-nav-info { margin-left: auto; color: #556; }
+
+/* Đoạn đang được chọn */
+.st-sel { box-shadow: -3px 0 0 #2b6be0; }
+
+/* Chữ đang được đọc (tts-words.js) */
+::highlight(st-word) { background: #ffd400; color: #000; }
+
+
+/* Popover ngưỡng tốc độ (nằm trong #st-nav, sticky nên làm mốc định vị) */
+.st-ramp { position: absolute; left: 10px; bottom: calc(100% + 6px); background: #fff; color: #222;
+  border: 1px solid #aab; border-radius: 6px; padding: 10px 12px; box-shadow: 0 4px 16px #0004;
+  display: flex; flex-direction: column; gap: 6px; font-size: 13px; max-width: 280px; }
+.st-ramp[hidden] { display: none; }
+.st-ramp input[type=number] { width: 44px; }
+.st-ramp small { color: #666; line-height: 1.35; }
+
+/* Thẻ ⚙ — kiểu tối, nút trượt cam */
+.st-set { position: absolute; left: 10px; bottom: calc(100% + 6px); z-index: 30;
+  width: min(560px, calc(100% - 20px)); box-sizing: border-box;
+  background: #12161f; color: #cfd6e4; border: 1px solid #2a3140; border-radius: 14px;
+  padding: 14px 18px 16px; box-shadow: 0 10px 30px #000a; }
+.st-set[hidden] { display: none; }
+.st-set .st-row { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 4px; }
+.st-set .st-lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8d99b0; font-weight: 700; }
+.st-set .st-val { color: #2ee6d0; font-weight: 700; font-size: 14px; }
+.st-set .st-note { font-size: 12px; color: #8d99b0; margin: 2px 0 4px; }
+.st-set .st-note code { background: #1d2430; padding: 0 4px; border-radius: 3px; }
+.st-set .st-two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.st-set .st-auto { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #8d99b0; margin-top: 4px; }
+.st-set input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 8px 0;
+  border-radius: 3px; background: #232a36; outline: none; }
+.st-set input[type=range]:disabled { opacity: .4; }
+.st-set input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px;
+  border-radius: 50%; background: #ff7a45; border: 3px solid #fff; cursor: pointer; box-shadow: 0 1px 4px #0008; }
+.st-set input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%;
+  background: #ff7a45; border: 3px solid #fff; cursor: pointer; }

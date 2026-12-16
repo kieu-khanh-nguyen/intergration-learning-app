@@ -1,0 +1,82 @@
+* { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', Verdana, sans-serif; font-size: 12px; color: #000; }
+html, body { height: 100%; }
+body { margin: 0; background: #ECE9D8; padding: 0; overflow: hidden; }
+.win { height: 100vh; display: flex; flex-direction: column; background: #fff; border: 3px solid #0054E3; border-top: none; }
+.bar { height: 28px; padding: 0 10px; display: flex; align-items: center; margin: 0 -3px;
+  background: linear-gradient(to bottom,#0058EE 0%,#3593FF 4%,#288EFF 6%,#127DFF 8%,#036FFC 10%,#0262EE 14%,#0057E5 20%,#0054E3 24%,#0055EB 56%,#005BF5 66%,#026AFE 76%,#0062EF 86%,#0052D6 92%,#0040AB 94%,#003092 100%);
+  border-radius: 8px 8px 0 0; }
+.title { color: #fff; font-weight: 700; font-size: 13px; text-shadow: 1px 1px 0 #0F1089; }
+
+.toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #ECE9D8; border-bottom: 1px solid #ACA899; flex-shrink: 0; position: relative; z-index: 20; }
+.toolbar button, .menu button { cursor: pointer; background: linear-gradient(to bottom,#fff 0%,#ECEBE5 86%,#D8D0C4 100%); border: 1px solid #003C74; border-radius: 3px; }
+.toolbar > button, .dd > button { padding: 4px 11px; }
+.toolbar button:hover { box-shadow: inset 0 0 0 2px #F8B330; }
+.toolbar button:active { background: linear-gradient(to bottom,#CDCAC3,#E3E3DB 12%,#E5E5DE 92%); box-shadow: inset 1px 1px 2px rgba(0,0,0,.35); }
+.toolbar button.on { background: linear-gradient(to bottom,#FFE9A6,#FFCD3C); font-weight: 700; }
+.sep { width: 1px; height: 20px; background: #ACA899; margin: 0 2px; }
+.msg { margin-left: auto; font-size: 11px; color: #0A2F7A; }
+.dd { position: relative; }
+.menu { position: absolute; top: 100%; left: 0; margin-top: 3px; min-width: 250px; background: #fff; border: 1px solid #003C74; box-shadow: 2px 3px 8px rgba(0,0,0,.4); z-index: 30; padding: 2px; }
+.menu[hidden] { display: none; }
+.menu button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 6px 10px; margin: 0; background: #fff; border: none; border-radius: 0; text-align: left; }
+.menu button:hover { background: #316AC5; box-shadow: none; }
+.menu button:hover b, .menu button:hover small { color: #fff; }
+.menu small { font-size: 10.5px; color: #555; }
+
+.split { flex: 1; min-height: 0; display: flex; }
+.pane-l { flex: 0 0 var(--lw, 55%); min-width: 260px; overflow: auto; background: #fff; display: flex; flex-direction: column; }
+.pane-r { flex: 1; min-width: 320px; overflow: auto; background: #ECE9D8; }
+.gutter { flex: 0 0 7px; cursor: col-resize; background: linear-gradient(to right,#D4D0C8,#ECE9D8 50%,#D4D0C8); border-left: 1px solid #ACA899; border-right: 1px solid #ACA899; }
+.gutter:hover, body.dragging .gutter { background: #F8B330; }
+body.dragging { user-select: none; cursor: col-resize; }
+.split.solo .gutter, .split.solo .pane-r { display: none; }
+.split.solo .pane-l { flex: 1; }
+@media (max-width: 760px) { .split { flex-direction: column; } .pane-l { flex: 0 0 50%; } .gutter { display: none; } .pane-r { min-width: 0; } }
+.paper { padding: 20px 28px 10px; background: #fff; flex: 1; }
+.src { margin-top: 14px; font-size: 11px; color: #333; word-break: break-all; }
+.hint { padding: 6px 10px; font-size: 11px; color: #444; background: #F4F3EE; border-top: 1px solid #D4D0C8; flex-shrink: 0; }
+
+/* ── Bài viết: 3 phần riêng + các đoạn (.pp) có nút ▶/⟳ bên trái ── */
+#art { outline: none; }
+.pp { position: relative; padding-left: 54px; margin: 0 0 13px; white-space: pre-wrap;
+  font: 16px/1.7 Georgia, serif; border: 1px dashed transparent; border-radius: 2px; }
+.pp:focus { outline: none; border-color: #7F9DB9; background: #FFFFF4; }
+
+.art-title { font: 700 21px/1.35 Georgia, serif; margin: 0 0 6px; }
+.art-byline { font-size: 11.5px; color: #666; margin: 0 0 12px; padding-left: 54px; }
+.art-desc { font: 14px/1.6 Georgia, serif; color: #222; padding: 8px 10px 8px 54px;
+  background: #F7F6F0; border-left: 3px solid #ACA899; margin: 0 0 14px; }
+
+/* Đoạn đang phát/lặp */
+.pp.para-on { background: #E8F0FD; box-shadow: inset 3px 0 0 #0054E3; }
+.pp.para-on:focus { background: #FFFFE4; }
+
+/* ── Cụm nút bên trái mỗi đoạn: số thứ tự, ▶, ⟳, thanh dọc bám sát chiều cao đoạn ── */
+.para-ctl { position: absolute; left: 2px; top: 2px; height: calc(100% - 4px); width: 44px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pc-num { font-size: 10px; font-weight: 700; color: #0A2F7A; line-height: 1.2;
+  min-width: 20px; text-align: center; background: #E3EAF8; border: 1px solid #9DB2DE; border-radius: 3px; }
+.para-ctl button { width: 22px; height: 18px; padding: 0; cursor: pointer; font-size: 10px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: linear-gradient(to bottom,#fff 0%,#ECEBE5 86%,#D8D0C4 100%);
+  border: 1px solid #003C74; border-radius: 3px; }
+.para-ctl button:hover { box-shadow: inset 0 0 0 2px #F8B330; }
+.para-ctl button.on { background: linear-gradient(to bottom,#FFE9A6,#FFCD3C); font-weight: 700; }
+.pc-track { flex: 1; min-height: 8px; width: 5px; background: #E4E1D8; border: 1px solid #ACA899; border-radius: 2px; overflow: hidden; }
+.pc-track i { display: block; width: 100%; height: 0%; background: #2F63C8; }
+
+/* ── Thanh điều khiển cố định ở đáy panel trái (luyện từng đoạn) ── */
+.para-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 10px;
+  background: #ECE9D8; border-top: 1px solid #ACA899; flex-shrink: 0; position: sticky; bottom: 0; z-index: 10; }
+.para-bar button { cursor: pointer; padding: 3px 8px; font-size: 11px;
+  background: linear-gradient(to bottom,#fff 0%,#ECEBE5 86%,#D8D0C4 100%);
+  border: 1px solid #003C74; border-radius: 3px; }
+.para-bar button:hover { box-shadow: inset 0 0 0 2px #F8B330; }
+.para-bar button.on { background: linear-gradient(to bottom,#FFE9A6,#FFCD3C); font-weight: 700; }
+.para-bar input[type=number] { width: 56px; border: 1px solid #7F9DB9; padding: 2px 4px; background: #fff; }
+.para-bar label { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; white-space: nowrap; }
+.pb-speeds { display: inline-flex; gap: 2px; }
+.pb-sp { padding: 3px 5px !important; }
+.pb-info { font-size: 11px; color: #0A2F7A; white-space: nowrap; }
+.pb-msg { font-size: 11px; color: #A00000; margin-left: auto; max-width: 40%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

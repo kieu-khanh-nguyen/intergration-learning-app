@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "ShadowTube – Loop, Tra nhanh & Script YouTube/Báo",
+  "version": "1.10.0",
+  "description": "3 tool: Tra nhanh (IPA + dịch khi bôi đen), Script YouTube (loop, sóng âm, dịch, copy), Script từ báo (trích bài, copy bảng + IPA).",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://api.datamuse.com/*",
+    "https://still-haze-1310.nguyenhuuduc1551994.workers.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ShadowTube",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*"
+      ],
+      "js": [
+        "ipa.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Mở menu ShadowTube"
+    },
+    "toggle-youtube": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Bật / tắt panel Script YouTube"
+    },
+    "toggle-lookup": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Bật / tắt Tra nhanh (Lookup)"
+    },
+    "extract-article": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Trích script từ trang báo"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ipa-en.json",
+        "ipa-en-uk.json"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}

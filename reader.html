@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ShadowTube – Script từ báo</title>
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="tts.css">
+<link rel="stylesheet" href="tts-para.css">
+</head>
+<body>
+  <div class="win">
+    <div class="bar"><span class="title">📰 ShadowTube — Script từ báo</span></div>
+    <div class="toolbar">
+      <div class="dd">
+        <button id="b-copy" title="Các kiểu sao chép">📋 Sao chép ▾</button>
+        <div id="copymenu" class="menu" hidden>
+          <button id="b-all"><b>Tất cả</b><small>tiêu đề + byline + giới thiệu + nội dung + nguồn</small></button>
+          <button id="b-body"><b>Chỉ nội dung</b><small>mỗi đoạn cách một dòng trống</small></button>
+          <button id="b-table"><b>Bảng Script | IPA (US)</b><small>dán thẳng vào Excel / Sheets / Word</small></button>
+          <button id="b-table-uk"><b>Bảng Script | IPA (UK)</b><small>phiên âm Anh–Anh chuẩn RP</small></button>
+        </div>
+      </div>
+      <span class="sep"></span>
+      <button id="b-lookup" class="tgl" title="Bôi đen chữ trong bài để xem nghĩa, IPA US/UK, loại từ, định nghĩa, đồng/trái nghĩa (Alt+Shift+D)">🔎 Tra nhanh</button>
+      <button id="b-tts" class="tgl" title="Hiện / ẩn panel bên phải: chọn giọng Azure → tạo file nghe → luyện cả bài">🔊 Nghe &amp; luyện</button>
+      <span id="msg" class="msg"></span>
+    </div>
+    <div class="split" id="split">
+      <section class="pane-l" id="pane-l">
+        <div class="paper">
+          <div id="art">
+            <div id="art-title" class="pp art-title" contenteditable="plaintext-only" spellcheck="false"></div>
+            <div id="art-byline" class="art-byline"></div>
+            <div id="art-desc" class="pp art-desc" contenteditable="plaintext-only" spellcheck="false"></div>
+            <div id="body"></div>
+          </div>
+          <div id="src" class="src"></div>
+        </div>
+        <div class="hint">Nội dung sửa trực tiếp được (xoá đoạn thừa…), nút ▶ nghe đoạn · 🔁 lặp đoạn · ⬇ tải MP3. Thanh ⏮ ▶ ⏭ ở đáy: chuyển đoạn, tốc độ, nghỉ shadowing. Bước ③ "Tạo file nghe" để nghe cả bài + sóng âm + loop A–B.</div>
+      </section>
+      <div class="gutter" id="gutter" title="Kéo để đổi kích thước"></div>
+      <aside class="pane-r" id="pane-r"></aside>
+    </div>
+  </div>
+  <script src="ipa.js"></script>
+  <script src="lookup.js"></script>
+  <script src="reader.js"></script>
+  <script src="practice.js"></script>
+  <script src="tts.js"></script>
+  <script src="tts-para.js"></script>
+</body>
+</html>

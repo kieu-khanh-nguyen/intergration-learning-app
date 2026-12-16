@@ -1,0 +1,55 @@
+/* Câu đang đọc, tô trong bài */
+::highlight(st-now) { background-color: #FFE066; color: #000; }
+
+/* ── Panel phải: Nghe & luyện (4 bước) ── */
+.pane-r button { cursor: pointer; padding: 4px 10px; background: linear-gradient(to bottom,#fff 0%,#ECEBE5 86%,#D8D0C4 100%); border: 1px solid #003C74; border-radius: 3px; }
+.pane-r button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #F8B330; }
+.pane-r button:disabled { opacity: .5; cursor: not-allowed; }
+.pane-r button.pri { background: linear-gradient(to bottom,#FFF3C4,#FFD86B); font-weight: 700; padding: 6px 14px; }
+.pane-r button.on { background: linear-gradient(to bottom,#FFE9A6,#FFCD3C); font-weight: 700; }
+.pane-r button.lnk { background: none; border-color: transparent; color: #0A2F7A; text-decoration: underline; padding: 4px 4px; }
+.pane-r select, .pane-r input[type=number], .pane-r input[type=text] { border: 1px solid #7F9DB9; padding: 2px 4px; background: #fff; }
+.pane-r input[type=number] { width: 58px; }
+.pane-r input[type=range] { width: 100px; vertical-align: middle; }
+.pane-r label { display: inline-flex; align-items: center; gap: 4px; }
+
+.side-head { padding: 6px 10px; font-weight: 700; color: #0A2F7A; font-size: 13px; }
+.tts { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 8px; }
+.step { background: #fff; border: 1px solid #ACA899; border-radius: 3px; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+.step-h { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #0A2F7A; }
+.step-h i, .ph i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #0054E3; color: #fff; font-style: normal; font-size: 11px; }
+.tts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tts #t-voice { max-width: 100%; flex: 1; min-width: 180px; }
+.tts #t-vcustom { width: 190px; }
+.tts-count { color: #0A2F7A; font-size: 11px; margin-left: auto; }
+.tts-adv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; background: #F7F6F0; border: 1px solid #D4D0C8; }
+.tts-adv input[type=text] { width: 100%; font-size: 11px; }
+.tts-sents { max-height: 150px; overflow: auto; background: #fff; border: 1px solid #7F9DB9; }
+.tts-s { padding: 3px 6px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 12px; }
+.tts-s:hover { background: #E3EAF8; }
+.step-now { min-height: 16px; font-size: 11.5px; color: #0A2468; line-height: 1.4; word-break: break-word; }
+.ph { margin: 0 10px 10px; padding: 14px; border: 1px dashed #ACA899; border-radius: 3px; color: #555; background: #F7F6F0; display: flex; align-items: center; gap: 8px; }
+.ph[hidden] { display: none; }
+
+/* ── Bước 1: tick Tiêu đề / Giới thiệu ── */
+.tts-row input[type=checkbox] { vertical-align: -2px; }
+.tts-row label { white-space: nowrap; }
+
+/* ── Bước 4: Luyện cả bài (sóng âm + A–B) ── */
+.pr { margin: 0 10px 10px; padding: 6px 8px 8px; background: #EEF3FC; border: 1px solid #9DB2DE; border-radius: 3px; display: flex; flex-direction: column; gap: 6px; }
+.pr[hidden] { display: none; }
+.pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.pr-title { display: flex; align-items: center; gap: 6px; }
+.pr-title i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #0054E3; color: #fff; font-style: normal; font-size: 11px; }
+.pr-info { color: #0A2F7A; font-size: 11px; margin-left: auto; }
+.pr-speeds { display: inline-flex; gap: 2px; }
+.pr-wrap { height: 150px; border: 1px solid #7F9DB9; background: #fff; resize: vertical; overflow: hidden; min-height: 80px; }
+.pr-wrap canvas { width: 100%; height: 100%; display: block; }
+.pr-hint { font-size: 10.5px; color: #555; }
+.pr-sents { max-height: 220px; overflow: auto; background: #fff; border: 1px solid #7F9DB9; }
+.pr-sents[hidden] { display: none; }
+.pr-s { padding: 4px 8px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 13px; line-height: 1.5; }
+.pr-s b { color: #0B3D91; }
+.pr-s small { color: #888; margin-left: 6px; }
+.pr-s:hover { background: #E3EAF8; }
+.pr-s.on { background: #CFE0FF; box-shadow: inset 3px 0 0 #0054E3; }

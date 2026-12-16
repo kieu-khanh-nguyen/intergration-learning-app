@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<title>ShadowTube</title>
+</head>
+<body>
+  <div class="win">
+    <div class="bar"><span class="title">▶ ShadowTube</span></div>
+    <div class="body">
+      <button class="tool" data-tool="lookup">
+        <span class="ico">🔎</span>
+        <span class="txt"><b>Tra nhanh (Lookup)</b><small>Bật rồi bôi đen chữ trên trang bất kỳ → IPA + dịch · Alt+Shift+D</small></span>
+      </button>
+      <button class="tool" data-tool="youtube" id="t-youtube">
+        <span class="ico">▶</span>
+        <span class="txt"><b>Script YouTube</b><small>Panel loop · sóng âm · script · dịch (trang video) · Alt+Shift+S</small></span>
+      </button>
+      <button class="tool" data-tool="article">
+        <span class="ico">📰</span>
+        <span class="txt"><b>Script từ báo</b><small>Trích nội dung bài báo, mở trang copy · Alt+Shift+N</small></span>
+      </button>
+      <div id="status" class="status"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
